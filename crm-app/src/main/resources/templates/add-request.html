@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Add Request</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>Add New Request</h2>
+
+    <form th:action="@{/requests/add}" th:object="${request}" method="post">
+        <div class="mb-3">
+            <label class="form-label">User Name</label>
+            <input type="text" class="form-control" th:field="*{userName}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-control" th:field="*{phone}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Course</label>
+            <select class="form-control" name="courseId">
+                <option th:each="course : ${courses}"
+                        th:value="${course.id}"
+                        th:text="${course.name + ' - $' + course.price}"></option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Commentary</label>
+            <textarea class="form-control" th:field="*{commentary}" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Request</button>
+        <a href="/requests" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

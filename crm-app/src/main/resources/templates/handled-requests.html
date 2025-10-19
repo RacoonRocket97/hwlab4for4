@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Processed Applications</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>Processed Applications</h2>
+
+    <div th:if="${#lists.isEmpty(requests)}">
+        <div class="alert alert-info">No processed requests found.</div>
+    </div>
+
+    <table class="table table-striped" th:unless="${#lists.isEmpty(requests)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th>Course</th>
+            <th>Phone</th>
+            <th>Assigned Operators</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="request : ${requests}">
+            <td th:text="${request.id}"></td>
+            <td th:text="${request.userName}"></td>
+            <td th:text="${request.course != null ? request.course.name : 'N/A'}"></td>
+            <td th:text="${request.phone}"></td>
+            <td>
+                <span th:if="${request.operators == null || #lists.isEmpty(request.operators)}" class="text-muted">None</span>
+                <div th:unless="${request.operators == null || #lists.isEmpty(request.operators)}">
+                    <span th:each="operator, iterStat : ${request.operators}"
+                          th:text="${operator.name} + (${iterStat.last} ? '' : ', ')">
+                    </span>
+                </div>
+            </td>
+            <td>
+                <a th:href="@{/requests/details/{id}(id=${request.id})}"
+                   class="btn btn-info btn-sm">View Details</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/requests" class="btn btn-secondary">Back to All Requests</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>All Applications</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>All Applications</h2>
+
+    <div th:if="${#lists.isEmpty(requests)}">
+        <div class="alert alert-info">No applications found.</div>
+    </div>
+
+    <table class="table table-striped" th:unless="${#lists.isEmpty(requests)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th>Course</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="request : ${requests}">
+            <td th:text="${request.id}"></td>
+            <td th:text="${request.userName}"></td>
+            <td th:text="${request.course != null ? request.course.name : 'N/A'}"></td>
+            <td th:text="${request.phone}"></td>
+            <td>
+                <span th:if="${request.handled}" class="badge bg-success">Processed</span>
+                <span th:unless="${request.handled}" class="badge bg-warning">New</span>
+            </td>
+            <td>
+                <a th:href="@{/requests/details/{id}(id=${request.id})}"
+                   class="btn btn-info btn-sm">View Details</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/requests/add" class="btn btn-primary">Add New Request</a>
+    <a href="/init-data" class="btn btn-secondary">Initialize Sample Data</a>
+</div>
+</body>
+</html>
