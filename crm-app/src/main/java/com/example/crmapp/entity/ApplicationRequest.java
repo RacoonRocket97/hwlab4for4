@@ -1,4 +1,5 @@
 package com.example.crmapp.entity;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -27,5 +28,7 @@ public class ApplicationRequest {
             joinColumns = @JoinColumn(name = "request_id"),
             inverseJoinColumns = @JoinColumn(name = "operator_id")
     )
+    @JsonIgnoreProperties("requests")
+
     private List<Operator> operators;
 }

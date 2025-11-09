@@ -41,9 +41,9 @@ public class RequestController {
 
     @GetMapping("/add")
     public String showAddForm(Model model) {
-        model.addAttribute("request", new ApplicationRequest());
-        model.addAttribute("courses", courseRepository.findAll());
-        return "add-request";
+       model.addAttribute("request", new ApplicationRequest());
+       model.addAttribute("courses", courseRepository.findAll());
+       return "add-request";
     }
 
     @PostMapping("/add")
@@ -59,25 +59,24 @@ public class RequestController {
     @GetMapping("/details/{id}")
     public String getRequestDetails(@PathVariable Long id, Model model) {
         ApplicationRequest request = requestService.getRequestById(id);
-        if (request == null) {
+        if (request==null){
             return "redirect:/requests";
-        }
-        model.addAttribute("request", request);
+        }model.addAttribute("request", request);
         model.addAttribute("operators", requestService.getAllOperators());
         return "request-details";
     }
 
     @PostMapping("/assign-operators")
     public String assignOperators(@RequestParam Long requestId,
-                                  @RequestParam(required = false) List<Long> operatorIds) {
+                                  @RequestParam(required = false) List<Long> operatorIds, Model model) {
         requestService.assignOperators(requestId, operatorIds);
-        return "redirect:/requests/details/" + requestId;
+        return "redirect:/requests/details/"+requestId;
     }
 
     @PostMapping("/unassign/{id}")
     public String unassignOperators(@PathVariable Long id) {
         requestService.unassignOperators(id);
-        return "redirect:/requests/details/" + id;
+        return "redirect:/requests/details"+id;
     }
 
     @PostMapping("/delete/{id}")

@@ -29,14 +29,15 @@ public class RequestService {
     @Transactional
     public ApplicationRequest getRequestById(Long id) {
         ApplicationRequest request = requestRepository.findById(id).orElse(null);
-        if (request != null) {
+        if (request!=null){
             request.getOperators().size();
         }
         return request;
     }
 
-    public void saveRequest(ApplicationRequest request) {
+    public ApplicationRequest saveRequest(ApplicationRequest request) {
         requestRepository.save(request);
+        return request;
     }
 
     public void deleteRequest(Long id) {
@@ -50,26 +51,28 @@ public class RequestService {
     @Transactional
     public void assignOperators(Long requestId, List<Long> operatorIds) {
         ApplicationRequest request = requestRepository.findById(requestId).orElse(null);
-        if (request != null) {
-            if (operatorIds != null && !operatorIds.isEmpty()) {
+        if(request!=null){
+            if(operatorIds != null && !operatorIds.isEmpty()){
                 List<Operator> operators = operatorRepository.findAllById(operatorIds);
                 request.setOperators(operators);
                 request.setHandled(true);
-            } else {
+            }else{
                 request.setOperators(null);
                 request.setHandled(true);
             }
             requestRepository.save(request);
         }
+
     }
 
     @Transactional
     public void unassignOperators(Long requestId) {
         ApplicationRequest request = requestRepository.findById(requestId).orElse(null);
-        if (request != null) {
+        if(request!=null) {
             request.setOperators(null);
-            request.setHandled(false);
+            request.setHandled(true);
             requestRepository.save(request);
         }
+
     }
 }

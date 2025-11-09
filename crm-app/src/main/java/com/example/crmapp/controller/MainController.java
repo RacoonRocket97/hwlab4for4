@@ -7,9 +7,12 @@ import com.example.crmapp.repository.OperatorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import com.example.crmapp.repository.ApplicationRequestRepository;
 
 @Controller
 public class MainController {
+    @Autowired
+    private ApplicationRequestRepository requestRepository;
 
     @Autowired
     private CourseRepository courseRepository;
@@ -19,6 +22,10 @@ public class MainController {
 
     @GetMapping("/init-data")
     public String initData() {
+
+        requestRepository.deleteAll();
+        courseRepository.deleteAll();
+        operatorRepository.deleteAll();
         if (courseRepository.count() == 0) {
             Course course1 = new Course();
             course1.setName("IT infrastructure");
@@ -56,7 +63,7 @@ public class MainController {
             op3.setName("Len");
             op3.setSurname("Kenesar");
             op3.setDepartment("Administration");
-            operatorRepository.save(op2);
+            operatorRepository.save(op3);
         }
 
         return "redirect:/requests";
